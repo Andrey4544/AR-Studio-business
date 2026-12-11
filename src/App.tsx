@@ -13,6 +13,7 @@ import ScrollToTop from './components/ScrollToTop';
 import ConsentAnalytics from './components/ConsentAnalytics';
 import GlobalPromotionBar from './components/GlobalPromotionBar';
 import PageConfetti from './components/PageConfetti';
+import ChristmasSeasonalLayer from './components/ChristmasSeasonalLayer';
 import { trackAnalyticsEvent } from './lib/analytics';
 const HomePage = React.lazy(() => import('./pages/HomePage'));
 const AboutPage = React.lazy(() => import('./pages/AboutPage'));
@@ -97,6 +98,7 @@ export default function App() {
       <ScrollToTop />
       <ConsentAnalytics />
       <GlobalPromotionBar />
+      <ChristmasSeasonalLayer />
       <PageConfetti />
       <div className="relative min-h-screen bg-[#050505] overflow-x-clip flex flex-col justify-between">
         

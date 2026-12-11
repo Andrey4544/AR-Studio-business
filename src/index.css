@@ -178,3 +178,172 @@ body {
     transform: translate(calc(-50% + var(--confetti-x)), calc(var(--confetti-y) + 10vh)) rotate(var(--confetti-rotation)) scale(0.72);
   }
 }
+
+
+/* Seasonal Christmas atmosphere: decorative only, while the AR Studio dark-blue system stays intact. */
+.christmas-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.christmas-lights {
+  position: absolute;
+  top: 31px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  padding: 0 2vw;
+  opacity: 0.92;
+}
+
+.christmas-light-wire {
+  position: absolute;
+  top: 0;
+  left: -2%;
+  width: 104%;
+  height: 19px;
+  border-top: 1px solid rgba(238, 219, 174, 0.35);
+  border-radius: 50%;
+  transform: rotate(0.5deg);
+}
+
+.christmas-bulb {
+  position: relative;
+  z-index: 1;
+  width: 6px;
+  height: 10px;
+  margin-top: 6px;
+  border-radius: 999px 999px 45% 45%;
+  background: var(--bulb-color);
+  box-shadow: 0 0 8px var(--bulb-color), 0 0 18px color-mix(in srgb, var(--bulb-color) 55%, transparent);
+  animation: christmas-bulb-pulse 2.6s ease-in-out infinite;
+  animation-delay: var(--bulb-delay);
+}
+
+.christmas-snowfall {
+  position: absolute;
+  inset: 0;
+  opacity: 0.75;
+}
+
+.christmas-snowflake {
+  position: absolute;
+  top: -18px;
+  display: block;
+  border-radius: 50%;
+  background: #e7f5ff;
+  box-shadow: 0 0 9px rgba(207, 235, 255, 0.75);
+  animation: christmas-snow-fall linear infinite;
+}
+
+.christmas-pop-up {
+  position: absolute;
+  right: clamp(18px, 4vw, 58px);
+  bottom: clamp(26px, 6vh, 78px);
+  width: 106px;
+  height: 122px;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: translateY(32px) scale(0.72) rotate(4deg);
+  transition: opacity 0.65s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.christmas-pop-up.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1) rotate(0deg);
+}
+
+.christmas-pop-up-glow {
+  position: absolute;
+  inset: 16px 8px 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(197, 37, 57, 0.26), transparent 68%);
+  filter: blur(12px);
+}
+
+.christmas-tree-art,
+.christmas-gift-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 82px;
+  border: 1px solid rgba(244, 216, 150, 0.35);
+  border-radius: 24px;
+  background: linear-gradient(145deg, rgba(22, 34, 36, 0.92), rgba(91, 20, 32, 0.9));
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.32), inset 0 0 24px rgba(244, 216, 150, 0.08);
+  backdrop-filter: blur(12px);
+}
+
+.christmas-tree-icon {
+  width: 48px;
+  height: 48px;
+  color: #67aa7e;
+  stroke-width: 1.25;
+  filter: drop-shadow(0 0 8px rgba(103, 170, 126, 0.45));
+}
+
+.christmas-tree-star,
+.christmas-gift-sparkle {
+  position: absolute;
+  color: #f8d477;
+  font-size: 17px;
+  text-shadow: 0 0 10px rgba(248, 212, 119, 0.8);
+  animation: christmas-star-twinkle 1.8s ease-in-out infinite;
+}
+
+.christmas-tree-star { top: 8px; }
+.christmas-tree-sparkle { position: absolute; top: 13px; right: 10px; width: 13px; color: #f8d477; }
+.christmas-tree-pot { position: absolute; bottom: 11px; width: 18px; height: 8px; border-radius: 2px 2px 6px 6px; background: #8d5d3e; }
+.christmas-tree-tag { position: absolute; bottom: 21px; right: 15px; width: 7px; height: 7px; border-radius: 50%; background: #da4050; box-shadow: 0 0 7px #da4050; }
+
+.christmas-gift-art { background: linear-gradient(145deg, rgba(30, 40, 52, 0.94), rgba(33, 70, 69, 0.9)); }
+.christmas-gift-icon { width: 47px; height: 47px; color: #da4050; stroke-width: 1.45; filter: drop-shadow(0 0 8px rgba(218, 64, 80, 0.42)); }
+.christmas-bell-icon { position: absolute; top: 12px; right: 10px; width: 15px; color: #f8d477; transform: rotate(12deg); }
+.christmas-gift-sparkle { top: 8px; left: 12px; }
+
+.christmas-pop-up-label {
+  position: absolute;
+  bottom: 0;
+  color: rgba(248, 212, 119, 0.82);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@keyframes christmas-bulb-pulse {
+  0%, 100% { opacity: 0.6; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(2px); }
+}
+
+@keyframes christmas-snow-fall {
+  0% { transform: translate3d(0, -20px, 0) rotate(0deg); }
+  50% { transform: translate3d(var(--snow-drift), 52vh, 0) rotate(180deg); }
+  100% { transform: translate3d(calc(var(--snow-drift) * -0.5), 108vh, 0) rotate(360deg); }
+}
+
+@keyframes christmas-star-twinkle {
+  0%, 100% { opacity: 0.5; transform: scale(0.8) rotate(-8deg); }
+  50% { opacity: 1; transform: scale(1.16) rotate(8deg); }
+}
+
+@media (max-width: 640px) {
+  .christmas-lights { top: 31px; padding: 0 6vw; }
+  .christmas-bulb { width: 5px; height: 8px; }
+  .christmas-pop-up { right: 12px; bottom: 18px; transform: translateY(26px) scale(0.66) rotate(4deg); }
+  .christmas-pop-up.is-visible { transform: translateY(0) scale(0.78) rotate(0deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-bulb,
+  .christmas-star-twinkle { animation: none; }
+  .christmas-pop-up { transition: opacity 0.2s ease; transform: none; }
+  .christmas-pop-up.is-visible { transform: none; }
+}
